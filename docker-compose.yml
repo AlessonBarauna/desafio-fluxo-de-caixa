@@ -16,5 +16,23 @@ services:
       timeout: 5s
       retries: 10
 
+  consolidation-db:
+    image: postgres:16-alpine
+    container_name: cashflow-consolidation-db
+    environment:
+      POSTGRES_DB: cashflow_consolidation
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - consolidation-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cashflow_consolidation"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   transactions-db-data:
+  consolidation-db-data:

@@ -1,15 +1,38 @@
+using CashFlow.Consolidation.Api.ExceptionHandling;
+using CashFlow.Consolidation.Application.Abstractions;
+using CashFlow.Consolidation.Application.UseCases.ConsolidateTransaction;
+using CashFlow.Consolidation.Application.UseCases.GetDailyBalance;
+using CashFlow.Consolidation.Infrastructure.Persistence;
+using CashFlow.Consolidation.Infrastructure.Persistence.Repositories;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+var connectionString = builder.Configuration.GetConnectionString(
+    "ConsolidationDatabase")
+    ?? throw new InvalidOperationException(
+        "Connection string 'ConsolidationDatabase' was not configured.");
 
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+builder.Services.AddDbContext<ConsolidationDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
+builder.Services.AddScoped<
+    IConsolidationRepository,
+    ConsolidationRepository>();
+
+builder.Services.AddScoped<ConsolidateTransactionHandler>();
+builder.Services.AddScoped<GetDailyBalanceHandler>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -17,9 +40,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
