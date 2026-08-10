@@ -27,6 +27,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CashFlow.Consolidation.Unit
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CashFlow.Transactions.UnitTests", "tests\CashFlow.Transactions.UnitTests\CashFlow.Transactions.UnitTests.csproj", "{1C4DB5DD-FAEA-4602-A606-776ACA0D4CFB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CashFlow.IntegrationEvents", "src\CashFlow.IntegrationEvents\CashFlow.IntegrationEvents.csproj", "{DE852D37-0152-469C-9FA7-8BC39A2E1804}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -76,6 +78,10 @@ Global
 		{1C4DB5DD-FAEA-4602-A606-776ACA0D4CFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1C4DB5DD-FAEA-4602-A606-776ACA0D4CFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1C4DB5DD-FAEA-4602-A606-776ACA0D4CFB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE852D37-0152-469C-9FA7-8BC39A2E1804}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE852D37-0152-469C-9FA7-8BC39A2E1804}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE852D37-0152-469C-9FA7-8BC39A2E1804}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE852D37-0152-469C-9FA7-8BC39A2E1804}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{A87F9DED-6BBD-4983-95B3-9C3A6B8499F5} = {6F73EACC-43EF-4F85-9929-6FCEC8CD7F85}
@@ -88,5 +94,6 @@ Global
 		{D5EFB024-EDB9-4BEC-B074-DFD7B766AE5B} = {6F73EACC-43EF-4F85-9929-6FCEC8CD7F85}
 		{7821B7F2-3D25-4E39-89F7-D18413574841} = {B4137A87-B8E8-4C2F-8040-E89CA1AA07BF}
 		{1C4DB5DD-FAEA-4602-A606-776ACA0D4CFB} = {B4137A87-B8E8-4C2F-8040-E89CA1AA07BF}
+		{DE852D37-0152-469C-9FA7-8BC39A2E1804} = {6F73EACC-43EF-4F85-9929-6FCEC8CD7F85}
 	EndGlobalSection
 EndGlobal

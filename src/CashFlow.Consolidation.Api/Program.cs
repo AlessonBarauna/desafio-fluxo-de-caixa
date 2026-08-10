@@ -5,6 +5,7 @@ using CashFlow.Consolidation.Application.UseCases.GetDailyBalance;
 using CashFlow.Consolidation.Infrastructure.Persistence;
 using CashFlow.Consolidation.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
+using CashFlow.Consolidation.Infrastructure.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +29,12 @@ builder.Services.AddScoped<
 
 builder.Services.AddScoped<ConsolidateTransactionHandler>();
 builder.Services.AddScoped<GetDailyBalanceHandler>();
+
+builder.Services.Configure<RabbitMqSettings>(
+    builder.Configuration.GetSection(
+        RabbitMqSettings.SectionName));
+
+builder.Services.AddHostedService<TransactionCreatedConsumer>();
 
 var app = builder.Build();
 

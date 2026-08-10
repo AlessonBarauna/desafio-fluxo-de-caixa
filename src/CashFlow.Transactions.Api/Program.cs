@@ -5,6 +5,7 @@ using CashFlow.Transactions.Application.UseCases.CreateTransaction;
 using CashFlow.Transactions.Infrastructure.Persistence;
 using CashFlow.Transactions.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
+using CashFlow.Transactions.Infrastructure.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +35,12 @@ builder.Services.AddScoped<
     TransactionRepository>();
 
 builder.Services.AddScoped<CreateTransactionHandler>();
+
+builder.Services.Configure<RabbitMqSettings>(
+    builder.Configuration.GetSection(
+        RabbitMqSettings.SectionName));
+
+builder.Services.AddHostedService<OutboxPublisher>();
 
 var app = builder.Build();
 

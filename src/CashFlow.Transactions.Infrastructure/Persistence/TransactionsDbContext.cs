@@ -1,5 +1,6 @@
 using CashFlow.Transactions.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using CashFlow.Transactions.Infrastructure.Persistence.Models;
 
 namespace CashFlow.Transactions.Infrastructure.Persistence;
 
@@ -15,4 +16,7 @@ public sealed class TransactionsDbContext(
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(TransactionsDbContext).Assembly);
     }
+
+    public DbSet<OutboxMessage> OutboxMessages =>
+    Set<OutboxMessage>();
 }
