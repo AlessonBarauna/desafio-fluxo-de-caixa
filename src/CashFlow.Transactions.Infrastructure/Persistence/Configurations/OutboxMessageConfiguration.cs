@@ -44,10 +44,10 @@ public sealed class OutboxMessageConfiguration
             .IsRequired();
 
         builder.HasIndex(message => new
-            {
-                message.ProcessedOnUtc,
-                message.OccurredOnUtc
-            })
+        {
+            message.ProcessedOnUtc,
+            message.OccurredOnUtc
+        })
             .HasDatabaseName("ix_outbox_messages_pending");
     }
 }

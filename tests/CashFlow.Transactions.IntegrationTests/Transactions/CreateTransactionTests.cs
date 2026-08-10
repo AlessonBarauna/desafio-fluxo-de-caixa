@@ -55,56 +55,56 @@ public sealed class CreateTransactionTests(
     }
 
     [Fact]
-public async Task Create_WithInvalidAmount_ShouldReturnBadRequestWithoutPersisting()
-{
-    var client = factory.CreateClient(
-        new WebApplicationFactoryClientOptions
-        {
-            BaseAddress = new Uri("https://localhost")
-        });
-
-    await using var beforeScope =
-        factory.Services.CreateAsyncScope();
-
-    var beforeDbContext = beforeScope.ServiceProvider
-        .GetRequiredService<TransactionsDbContext>();
-
-    var transactionsBefore =
-        await beforeDbContext.Transactions.CountAsync();
-
-    var outboxMessagesBefore =
-        await beforeDbContext.OutboxMessages.CountAsync();
-
-    var request = new
+    public async Task Create_WithInvalidAmount_ShouldReturnBadRequestWithoutPersisting()
     {
-        Amount = -10m,
-        Type = "Debit",
-        OccurredAt = DateTimeOffset.UtcNow,
-        Description = "Invalid transaction"
-    };
+        var client = factory.CreateClient(
+            new WebApplicationFactoryClientOptions
+            {
+                BaseAddress = new Uri("https://localhost")
+            });
 
-    var response = await client.PostAsJsonAsync(
-        "/api/transactions",
-        request);
+        await using var beforeScope =
+            factory.Services.CreateAsyncScope();
 
-    Assert.Equal(
-        HttpStatusCode.BadRequest,
-        response.StatusCode);
+        var beforeDbContext = beforeScope.ServiceProvider
+            .GetRequiredService<TransactionsDbContext>();
 
-    await using var afterScope =
-        factory.Services.CreateAsyncScope();
+        var transactionsBefore =
+            await beforeDbContext.Transactions.CountAsync();
 
-    var afterDbContext = afterScope.ServiceProvider
-        .GetRequiredService<TransactionsDbContext>();
+        var outboxMessagesBefore =
+            await beforeDbContext.OutboxMessages.CountAsync();
 
-    Assert.Equal(
-        transactionsBefore,
-        await afterDbContext.Transactions.CountAsync());
+        var request = new
+        {
+            Amount = -10m,
+            Type = "Debit",
+            OccurredAt = DateTimeOffset.UtcNow,
+            Description = "Invalid transaction"
+        };
 
-    Assert.Equal(
-        outboxMessagesBefore,
-        await afterDbContext.OutboxMessages.CountAsync());
-}
+        var response = await client.PostAsJsonAsync(
+            "/api/transactions",
+            request);
+
+        Assert.Equal(
+            HttpStatusCode.BadRequest,
+            response.StatusCode);
+
+        await using var afterScope =
+            factory.Services.CreateAsyncScope();
+
+        var afterDbContext = afterScope.ServiceProvider
+            .GetRequiredService<TransactionsDbContext>();
+
+        Assert.Equal(
+            transactionsBefore,
+            await afterDbContext.Transactions.CountAsync());
+
+        Assert.Equal(
+            outboxMessagesBefore,
+            await afterDbContext.OutboxMessages.CountAsync());
+    }
 
     private static string? GetTransactionId(string payload)
     {
