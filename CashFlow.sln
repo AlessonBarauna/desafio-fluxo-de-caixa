@@ -29,6 +29,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CashFlow.Transactions.UnitT
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CashFlow.IntegrationEvents", "src\CashFlow.IntegrationEvents\CashFlow.IntegrationEvents.csproj", "{DE852D37-0152-469C-9FA7-8BC39A2E1804}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CashFlow.Transactions.IntegrationTests", "tests\CashFlow.Transactions.IntegrationTests\CashFlow.Transactions.IntegrationTests.csproj", "{0B56D9C8-F9B0-4B1E-95A6-EE11AE5613C8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CashFlow.Consolidation.IntegrationTests", "tests\CashFlow.Consolidation.IntegrationTests\CashFlow.Consolidation.IntegrationTests.csproj", "{DD901F93-1B2A-483F-B29E-AD605214C16E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -82,6 +86,14 @@ Global
 		{DE852D37-0152-469C-9FA7-8BC39A2E1804}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DE852D37-0152-469C-9FA7-8BC39A2E1804}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DE852D37-0152-469C-9FA7-8BC39A2E1804}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B56D9C8-F9B0-4B1E-95A6-EE11AE5613C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B56D9C8-F9B0-4B1E-95A6-EE11AE5613C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B56D9C8-F9B0-4B1E-95A6-EE11AE5613C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B56D9C8-F9B0-4B1E-95A6-EE11AE5613C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD901F93-1B2A-483F-B29E-AD605214C16E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD901F93-1B2A-483F-B29E-AD605214C16E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD901F93-1B2A-483F-B29E-AD605214C16E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD901F93-1B2A-483F-B29E-AD605214C16E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{A87F9DED-6BBD-4983-95B3-9C3A6B8499F5} = {6F73EACC-43EF-4F85-9929-6FCEC8CD7F85}
@@ -95,5 +107,7 @@ Global
 		{7821B7F2-3D25-4E39-89F7-D18413574841} = {B4137A87-B8E8-4C2F-8040-E89CA1AA07BF}
 		{1C4DB5DD-FAEA-4602-A606-776ACA0D4CFB} = {B4137A87-B8E8-4C2F-8040-E89CA1AA07BF}
 		{DE852D37-0152-469C-9FA7-8BC39A2E1804} = {6F73EACC-43EF-4F85-9929-6FCEC8CD7F85}
+		{0B56D9C8-F9B0-4B1E-95A6-EE11AE5613C8} = {B4137A87-B8E8-4C2F-8040-E89CA1AA07BF}
+		{DD901F93-1B2A-483F-B29E-AD605214C16E} = {B4137A87-B8E8-4C2F-8040-E89CA1AA07BF}
 	EndGlobalSection
 EndGlobal
