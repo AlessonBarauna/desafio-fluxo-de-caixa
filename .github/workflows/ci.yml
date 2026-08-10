@@ -35,6 +35,10 @@ jobs:
           --no-restore
           --warnaserror
 
+        
+      - name: Verify formatting
+        run: dotnet format CashFlow.sln --verify-no-changes --no-restore
+
       - name: Run tests
         run: >
           dotnet test CashFlow.sln

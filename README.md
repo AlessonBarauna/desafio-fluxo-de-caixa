@@ -91,6 +91,12 @@ A solução possui 23 testes automatizados entre testes unitários e de integra�
 - Dead Letter Queue recebe mensagens inválidas.
 - O consumidor sequencial evita atualizações concorrentes do mesmo saldo.
 
+## Resiliência E Capacidade
+
+O RabbitMQ desacopla o recebimento dos lançamentos do processamento da consolidação e absorve picos de tráfego. A Outbox mantém eventos pendentes quando o broker está indisponível, enquanto confirmações manuais, repetição e idempotência reduzem o risco de perda ou duplicidade.
+
+O consumidor utiliza `prefetchCount` de 50 e processamento sequencial para preservar a consistência do saldo diário. A validação exata de 50 eventos por segundo deve ser executada no ambiente de destino, pois depende dos recursos disponíveis para aplicação, RabbitMQ e PostgreSQL.
+
 ## Premissas E Limitações
 
 - A data de consolidação utiliza UTC.
