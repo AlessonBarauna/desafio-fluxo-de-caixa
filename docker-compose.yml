@@ -48,6 +48,48 @@ services:
       timeout: 5s
       retries: 10
 
+  transactions-api:
+    build:
+      context: .
+      dockerfile: src/CashFlow.Transactions.Api/Dockerfile
+    container_name: cashflow-transactions-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__TransactionsDatabase: Host=transactions-db;Port=5432;Database=cashflow_transactions;Username=postgres;Password=postgres
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: 5672
+      RabbitMq__UserName: cashflow
+      RabbitMq__Password: cashflow
+    ports:
+      - "8081:8080"
+    depends_on:
+      transactions-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  consolidation-api:
+    build:
+      context: .
+      dockerfile: src/CashFlow.Consolidation.Api/Dockerfile
+    container_name: cashflow-consolidation-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__ConsolidationDatabase: Host=consolidation-db;Port=5432;Database=cashflow_consolidation;Username=postgres;Password=postgres
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: 5672
+      RabbitMq__UserName: cashflow
+      RabbitMq__Password: cashflow
+    ports:
+      - "8082:8080"
+    depends_on:
+      consolidation-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
 volumes:
   transactions-db-data:
   consolidation-db-data:

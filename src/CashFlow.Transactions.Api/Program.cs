@@ -44,15 +44,30 @@ builder.Services.AddHostedService<OutboxPublisher>();
 
 var app = builder.Build();
 
+if (app.Environment.IsEnvironment("Docker"))
+{
+    using var scope = app.Services.CreateScope();
+
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<TransactionsDbContext>();
+
+    dbContext.Database.Migrate();
+}
+
 app.UseExceptionHandler();
 
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment()
+    || app.Environment.IsEnvironment("Docker"))
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsEnvironment("Docker"))
+{
+    app.UseHttpsRedirection();
+}
+
 app.MapControllers();
 
 app.Run();
