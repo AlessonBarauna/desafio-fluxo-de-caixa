@@ -23,6 +23,12 @@ A solução possui serviços e bancos independentes. A comunicação assíncrona
 
 .NET 8, ASP.NET Core, Entity Framework Core, PostgreSQL, RabbitMQ, Docker Compose, xUnit e Testcontainers.
 
+## Processo De Desenvolvimento
+
+A solução foi construída incrementalmente. Primeiro implementei e testei as regras de lançamentos e consolidação. Depois adicionei persistência, comunicação assíncrona e resiliência. Por fim, incluí testes de integração, containers e CI.
+
+Algumas tecnologias, principalmente Transactional Outbox e RabbitMQ, foram estudadas durante o desenvolvimento do desafio. As escolhas e limitações estão documentadas para deixar claro o que foi implementado e o que ainda precisaria evoluir em produção.
+
 ## Executar Com Docker
 
 Pré-requisitos:
